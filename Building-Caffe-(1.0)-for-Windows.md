@@ -57,8 +57,9 @@ This is an instruction for how to build Caffe (static version) from source.
     find_package(HDF5 COMPONENTS C HL REQUIRED)
     # find_package() lists only file names (not full path)
     link_directories(${HDF5_DIR}/../lib)
-    set(HDF5_LIBRARIES hdf5)
-    set(HDF5_HL_LIBRARIES hdf5_hl)
+    # lib***: Link against static library
+    set(HDF5_LIBRARIES libhdf5)
+    set(HDF5_HL_LIBRARIES libhdf5_hl)
   else()
   ```
 
