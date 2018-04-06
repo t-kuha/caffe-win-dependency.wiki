@@ -11,22 +11,23 @@ This is an instruction for how to build Caffe (static version) from source.
 ***
 ### 1. Get source
 - Clone Caffe source from official repo:
-```PowerShell
-$ git clone https://github.com/BVLC/caffe.git
-
-# Check out source for Windows
-$ cd caffe
-$ git checkout windows
-
-# Go back 
-$ cd ..
-```
+  ```PowerShell
+  $ git clone https://github.com/BVLC/caffe.git
+  
+  # Check out source for Windows
+  $ cd caffe
+  $ git checkout windows
+  # You can issue "git status" to make sure you're on "windows" branch 
+  
+  # Go back 
+  $ cd ..
+  ```
 
 - Download dependency files from my repo:
-```PowerShell
-# Add --recursive if you also want sources
-$ git clone https://github.com/t-kuha/caffe-win-dependency.git
-```
+  ```PowerShell
+  # Add --recursive if you also want sources
+  $ git clone https://github.com/t-kuha/caffe-win-dependency.git
+  ```
 
 
 ***
@@ -65,7 +66,6 @@ $ git clone https://github.com/t-kuha/caffe-win-dependency.git
 - cmake/Modules/FindLMDB.cmake (~ Line 15)
   ```CMake
   if(MSVC)
-    # find_package(LMDB NO_MODULE)
     find_path(LMDB_INCLUDE_DIR NAMES  lmdb.h PATHS "${LMDB_DIR}/include")
     find_library(LMDB_LIBRARIES NAMES liblmdb   PATHS "${LMDB_DIR}/lib" )
   else()
@@ -104,13 +104,13 @@ $ git clone https://github.com/t-kuha/caffe-win-dependency.git
 
 ***
 ### 3. Build
-```PowerShell
-# Set env. variable so that CMake can find HDF5 files
-$ set HDF5_ROOT=caffe-win-dependency/_install
 
-# Run build command
-$ 
-```
+  ```PowerShell
+  # Run build command
+  $ mkdir _build
+  $ cd _build
+  $ ..\caffe-win-dependency\build_caffe.cmd <Full path to root dir>/caffe-win-dependency/_install
+  ```
 
 ***
 ### 4. Run
