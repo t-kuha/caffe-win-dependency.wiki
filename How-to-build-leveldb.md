@@ -13,7 +13,7 @@
 > cmake ^
 <Path to root of leveldb source> ^
 -G"Visual Studio 15 2017 Win64" ^
--DBOOST_ROOT=D:/caffe/caffe-win-dependency/_install ^
+-DBOOST_ROOT=<Path to where boost is installed> ^
 -DBoost_USE_STATIC_LIBS=ON ^
 -DBoost_USE_STATIC_RUNTIME=ON ^
 -DCMAKE_INSTALL_PREFIX=_install
