@@ -5,7 +5,7 @@ This is an instruction for how to build Caffe (static version) from source.
 - CMake (Tested with 3.10.2)
 - Visual Studio 2017 (64 bit)
 - CUDA (8.0) & cuDNN (5.0) (If you want GPU acceleration)
-- Python (As necessary; Tested with Miniconda 3 (64 bit) / Python 3.6)
+- Python (As necessary; Tested with Miniconda 3 (64 bit) / Python 3.6.2)
 
 
 ***
