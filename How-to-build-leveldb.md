@@ -23,9 +23,9 @@
 - In "Property Page" -> "C/C++" -> "Code Generation" -> "Runtime Library", change "Multithread DLL /MD" to "Multithread /MT"
 
 - Start build
-  - You don't have to build all the projects; The project "leveldb" will suffice.
+  - You don't have to build all the projects; only the project "leveldb" will suffice.
 
 #### Installation
 - Copy files manualy:
   - Headers: <Build Directory>/Release/leveldb.lib
-  - Static library: <Source Directory>include/leveldb
+  - Static library: <Source Directory>/include/leveldb
