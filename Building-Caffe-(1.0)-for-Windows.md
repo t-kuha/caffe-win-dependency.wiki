@@ -139,3 +139,26 @@ This is an instruction for how to build Caffe (static version) from source.
 
 ***
 ### 4. Run
+#### 4.1 Python
+- Copy _<Build directory>/_install/python/caffe_ to _<Python>/Lib/site-packages_
+
+- Check if Caffe works in Python:
+```PowerShell
+> python -c "import caffe"
+```
+
+#### 4.2 Command Line
+- Check if command line tool works:
+```Power Shell
+> _<Build directory>/_install/bin/caffe.exe
+caffe.exe: command line brew
+usage: caffe <command> <args>
+
+commands:
+  train           train or finetune a model
+  test            score a model
+  device_query    show GPU diagnostic information
+  time            benchmark model execution time
+
+  No modules matched: use -help
+```
