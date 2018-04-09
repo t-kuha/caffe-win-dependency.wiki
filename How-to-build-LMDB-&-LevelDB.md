@@ -1,3 +1,20 @@
+## LMDB
+
+
+***
+## Snappy
+
+- Configure with CMake
+  - Set **SNAPPY_BUILD_TESTS=OFF**
+
+- Open Visual Studio solution
+  - Change "/MD" -> "/MT" in projects "gflags_static" & "gflags_nothreads_static"
+
+- Build it!
+
+
+***
+## LevelDB
 #### Modify CMakeLists.txt
 
 - Comment out the following (lines 6 - 8):
