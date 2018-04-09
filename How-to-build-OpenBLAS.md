@@ -14,4 +14,3 @@
   - Build the project again
 
 - Copy files manualy
-  - 
