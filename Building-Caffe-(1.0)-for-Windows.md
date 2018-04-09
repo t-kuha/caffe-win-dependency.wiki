@@ -46,12 +46,7 @@ This is an instruction for how to build Caffe (static version) from source.
   ```
 
 
-- cmake/Dependencies.cmake (~ Line 7 & 56)
-  ```CMake
-  # ---[ Boost
-  SET(Boost_USE_STATIC_LIBS ON)
-  SET(Boost_USE_STATIC_RUNTIME ON)
-  ```
+- cmake/Dependencies.cmake (~ Line 56)
 
   ```CMake
     find_package(HDF5 COMPONENTS C HL REQUIRED)
@@ -73,6 +68,35 @@ This is an instruction for how to build Caffe (static version) from source.
   ```
 
 
+- cmake/Modules/FindLevelDB.cmake (~ Line 8)
+  ```CMake
+  if(MSVC)
+    find_path(LevelDB_INCLUDE NAMES leveldb/db.h
+    PATHS ${LEVELDB_ROOT}/include
+    DOC "Path in which the file leveldb/db.h is located." )
+  
+    # Look for the library.
+    find_library(LevelDB_LIBRARY NAMES leveldb
+      PATHS ${LEVELDB_ROOT}/lib
+      DOC "Path to leveldb library." )
+  else()
+  ```
+
+
+- cmake/Modules/FindSnappy.cmake (~ Line 10)
+  ```CMake
+  # if(MSVC)
+  #   # rely on snappy-config.cmake
+  #   find_package(Snappy NO_MODULE)
+  # else()
+    find_path(Snappy_INCLUDE_DIR NAMES snappy.h
+                                PATHS ${SNAPPY_ROOT_DIR} ${SNAPPY_ROOT_DIR}/include)
+  
+    find_library(Snappy_LIBRARIES NAMES snappy
+                                  PATHS ${SNAPPY_ROOT_DIR} ${SNAPPY_ROOT_DIR}/lib)
+  # endif()
+  ```
+
 - cmake/Utils.cmake (At the bottom)
   ```CMake
   #-----------------------------------------------------------------------------
@@ -91,7 +115,7 @@ This is an instruction for how to build Caffe (static version) from source.
       endforeach (flag_var)
   
       set (WIN_COMPILE_FLAGS "")
-      set (WIN_LINK_FLAGS "/NODEFAULTLIB:MSVCRT")
+      # set (WIN_LINK_FLAGS "/NODEFAULTLIB:MSVCRT")
     endif (MSVC AND NOT BUILD_SHARED_LIBS)
   ENDMACRO (TARGET_STATIC_CRT_FLAGS)
   
