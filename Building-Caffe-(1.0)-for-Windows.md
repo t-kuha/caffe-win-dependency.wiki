@@ -11,7 +11,7 @@ This is an instruction for how to build Caffe (static version) from source.
 
 ***
 ### 1. Get source
-- Clone Caffe source from official repo:
+- Clone Caffe source (509dae0) from official repo:
   ```PowerShell
   $ git clone https://github.com/BVLC/caffe.git
   
