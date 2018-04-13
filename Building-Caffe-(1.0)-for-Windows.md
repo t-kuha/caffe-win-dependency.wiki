@@ -4,7 +4,8 @@ This is an instruction for how to build Caffe (static version) from source.
 - git (For example: https://git-scm.com/download/win)
 - CMake (Tested with 3.10.2)
 - Visual Studio 2015 (64 bit)
-  - This is imperative due to compatibility issue of CUDA compiler & Caffe version
+  - This is imperative due to compatibility issue of CUDA compiler & Caffe version.
+  - You can use Visual Studio 2017 if you aree building for CPU only.
 - CUDA (8.0) & cuDNN (6.0) (If you want GPU acceleration)
 - Python (As necessary; Tested with Miniconda 3 (64 bit) / Python 3.6.2)
 
@@ -116,7 +117,6 @@ This is an instruction for how to build Caffe (static version) from source.
       endforeach (flag_var)
   
       set (WIN_COMPILE_FLAGS "")
-      # set (WIN_LINK_FLAGS "/NODEFAULTLIB:MSVCRT")
     endif (MSVC AND NOT BUILD_SHARED_LIBS)
   ENDMACRO (TARGET_STATIC_CRT_FLAGS)
   
@@ -135,7 +135,8 @@ This is an instruction for how to build Caffe (static version) from source.
   # Run build command
   $ mkdir _build
   $ cd _build
-  $ ..\caffe-win-dependency\build_caffe.cmd <Full path to root dir>/caffe-win-dependency/_install
+  # When building with VS2017, replace "_vs2015" with "_vs2017" below
+  $ ..\caffe-win-dependency\build_caffe.cmd <Full path to root dir>/caffe-win-dependency/_vs2015
   ```
 
 ***
