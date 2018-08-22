@@ -3,6 +3,8 @@ This is an instruction for how to build Caffe (static version) from source.
 ### 0. Requirement
 - git (For example: https://git-scm.com/download/win)
 - CMake (Tested with 3.10.2)
+  - Be sure to use CMake 3.9.3 or newer
+  - Reference: https://stackoverflow.com/questions/42123509/cmake-finds-boost-but-the-imported-targets-not-available-for-boost-version/42124857
 - Visual Studio 2015 (64 bit)
   - This is imperative due to compatibility issue of CUDA compiler & Caffe version.
   - You can use Visual Studio 2017 if you aree building for CPU only.
