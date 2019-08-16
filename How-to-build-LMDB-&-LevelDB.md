@@ -18,6 +18,7 @@
 ## LevelDB
 
 ```PowerShell
+# Configuration
 > cmake .. ^
 -G"Visual Studio 15 2017 Win64" -Thost=x64 ^
 -DLEVELDB_BUILD_BENCHMARKS=OFF ^
@@ -25,5 +26,6 @@
 -DCMAKE_CXX_FLAGS_RELEASE:STRING="/MT /O2 /Ob2 /DNDEBUG" ^
 -DCMAKE_INSTALL_PREFIX=_install
 
+# Build & install
 > cmake --build . --config Release --target install
 ```
