@@ -99,3 +99,16 @@ I0817 15:46:27.950801 19396 caffe.cpp:424] Total Time: 176.417 ms.
 
 ...
 ```
+
+***
+
+# CIFAR10 (cifar10_quick)
+
+```PowerShell
+> set BACKEND=lmdb
+> convert_cifar_data.exe data/cifar-10-batches-bin examples/cifar10 lmdb
+> compute_image_mean.exe -backend=%BACKEND% examples/cifar10/cifar10_train_%BACKEND% examples/cifar10/mean.binaryproto
+
+> caffe.exe train --solver=examples/cifar10/cifar10_quick_solver.prototxt
+> caffe.exe train --solver=examples/cifar10/cifar10_quick_solver_lr1.prototxt --snapshot=examples/cifar10/cifar10_quick_iter_4000.solverstate
+```
