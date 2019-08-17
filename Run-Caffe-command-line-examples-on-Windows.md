@@ -111,4 +111,6 @@ I0817 15:46:27.950801 19396 caffe.cpp:424] Total Time: 176.417 ms.
 
 > caffe.exe train --solver=examples/cifar10/cifar10_quick_solver.prototxt
 > caffe.exe train --solver=examples/cifar10/cifar10_quick_solver_lr1.prototxt --snapshot=examples/cifar10/cifar10_quick_iter_4000.solverstate
+
+> caffe.exe test --solver=examples/cifar10/cifar10_quick_solver_lr1.prototxt --model examples/cifar10/cifar10_quick_train_test.prototxt --weights examples/cifar10/cifar10_quick_iter_5000.caffemodel.h5 --gpu 0
 ```
