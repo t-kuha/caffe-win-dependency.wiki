@@ -46,3 +46,56 @@ I0817 15:25:47.692431 10132 solver.cpp:315] Optimization Done.
 I0817 15:25:47.692431 10132 caffe.cpp:260] Optimization Done.
 ```
 
+## Test
+
+```PowerShell
+> caffe.exe test --model examples/mnist/lenet_train_test.prototxt --weights examples/mnist/lenet_iter_10000.caffemodel --solver=examples/mnist/lenet_solver.prototxt --gpu 0
+
+...
+
+I0817 15:47:02.225976 12176 caffe.cpp:314] Batch 47, accuracy = 1
+I0817 15:47:02.225976 12176 caffe.cpp:314] Batch 47, loss = 0.0077167
+I0817 15:47:02.228973 12176 caffe.cpp:314] Batch 48, accuracy = 0.95
+I0817 15:47:02.228973 12176 caffe.cpp:314] Batch 48, loss = 0.102246
+I0817 15:47:02.230973 12176 caffe.cpp:314] Batch 49, accuracy = 1
+I0817 15:47:02.230973 12176 caffe.cpp:314] Batch 49, loss = 0.00583667
+I0817 15:47:02.230973 12176 caffe.cpp:319] Loss: 0.045318
+I0817 15:47:02.231972 12176 caffe.cpp:331] accuracy = 0.9854
+I0817 15:47:02.231972 12176 caffe.cpp:331] loss = 0.045318 (* 1 = 0.045318 loss)
+```
+
+***
+
+## Benchmarking
+
+```PowerShell
+> caffe.exe time --model examples/mnist/lenet_train_test.prototxt --gpu 0
+
+...
+
+I0817 15:46:27.948802 19396 caffe.cpp:407] Average time per layer:
+I0817 15:46:27.948802 19396 caffe.cpp:410]      mnist   forward: 0.00135104 ms.
+I0817 15:46:27.948802 19396 caffe.cpp:413]      mnist   backward: 0.00125696 ms.
+I0817 15:46:27.948802 19396 caffe.cpp:410]      conv1   forward: 0.189288 ms.
+I0817 15:46:27.948802 19396 caffe.cpp:413]      conv1   backward: 0.214828 ms.
+I0817 15:46:27.948802 19396 caffe.cpp:410]      pool1   forward: 0.0304109 ms.
+I0817 15:46:27.948802 19396 caffe.cpp:413]      pool1   backward: 0.122 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:410]      conv2   forward: 0.121076 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:413]      conv2   backward: 0.653185 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:410]      pool2   forward: 0.00988608 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:413]      pool2   backward: 0.0377811 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:410]        ip1   forward: 0.0756826 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:413]        ip1   backward: 0.0658605 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:410]      relu1   forward: 0.00514112 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:413]      relu1   backward: 0.00593344 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:410]        ip2   forward: 0.0586438 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:413]        ip2   backward: 0.0273312 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:410]       loss   forward: 0.248628 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:413]       loss   backward: 0.02608 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:418] Average Forward pass: 1.43269 ms.
+I0817 15:46:27.949801 19396 caffe.cpp:420] Average Backward pass: 1.76134 ms.
+I0817 15:46:27.950801 19396 caffe.cpp:422] Average Forward-Backward: 3.52834 ms.
+I0817 15:46:27.950801 19396 caffe.cpp:424] Total Time: 176.417 ms.
+
+...
+```
