@@ -114,3 +114,16 @@ I0817 15:46:27.950801 19396 caffe.cpp:424] Total Time: 176.417 ms.
 
 > caffe.exe test --solver=examples/cifar10/cifar10_quick_solver_lr1.prototxt --model examples/cifar10/cifar10_quick_train_test.prototxt --weights examples/cifar10/cifar10_quick_iter_5000.caffemodel.h5 --gpu 0
 ```
+
+***
+
+## ImageNet
+
+```PowerShell
+> classification.exe ^
+models/bvlc_reference_caffenet/deploy.prototxt ^
+models/bvlc_reference_caffenet/bvlc_reference_caffenet.caffemodel ^
+data/ilsvrc12/imagenet_mean.binaryproto ^
+data/ilsvrc12/synset_words.txt ^
+examples/images/cat.jpg
+```
